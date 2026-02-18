@@ -1,0 +1,7 @@
+# LCB_ProductSections
+
+app/code/local/LCB/ProductSections                      app/code/local/LCB/ProductSections
+app/etc/modules/LCB_ProductSections.xml                 app/etc/modules/LCB_ProductSections.xml
+app/design/adminhtml/default/default/layout/lcb_productsections.xml   app/design/adminhtml/default/default/layout/lcb_productsections.xml
+app/design/frontend/base/default/layout/lcb_productsections.xml       app/design/frontend/base/default/layout/lcb_productsections.xml
+app/design/frontend/base/default/template/productsections             app/design/frontend/base/default/template/productsections

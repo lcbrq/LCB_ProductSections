@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="0.1.0">
+   <lcb_productsections_adminhtml_section_index>
+      <reference name="content">
+         <block type="lcb_productsections/adminhtml_section" name="lcb_productsections.section" />
+      </reference>
+   </lcb_productsections_adminhtml_section_index>
+   <lcb_productsections_adminhtml_section_edit>
+      <reference name="content">
+         <block type="lcb_productsections/adminhtml_section_edit" name="lcb_productsections.section.edit" />
+      </reference>
+   </lcb_productsections_adminhtml_section_edit>
+   <lcb_productsections_adminhtml_section_addproducts>
+      <reference name="content">
+         <block type="lcb_productsections/adminhtml_section_products" name="lcb.section.products" />
+      </reference>
+   </lcb_productsections_adminhtml_section_addproducts>
+   <lcb_productsections_adminhtml_section_assignedproducts>
+      <reference name="content">
+         <block type="lcb_productsections/adminhtml_section_products" name="lcb.section.products" />
+      </reference>
+   </lcb_productsections_adminhtml_section_assignedproducts>
+   <lcb_productsections_adminhtml_section_productsgrid>
+      <block type="lcb_productsections/adminhtml_section_products_grid" name="lcb.section.products.grid" />
+   </lcb_productsections_adminhtml_section_productsgrid>
+</layout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+   <menu>
+      <cms>
+         <children>
+            <lcb_productsections>
+               <title>Sekcje produktów</title>
+               <sort_order>90</sort_order>
+               <action>lcb_productsections/adminhtml_section/index</action>
+            </lcb_productsections>
+         </children>
+      </cms>
+   </menu>
+   <acl>
+      <resources>
+         <admin>
+            <children>
+               <cms>
+                  <children>
+                     <lcb_productsections>
+                        <title>Sekcje produktów</title>
+                     </lcb_productsections>
+                  </children>
+               </cms>
+            </children>
+         </admin>
+      </resources>
+   </acl>
+</config>

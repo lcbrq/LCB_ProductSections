@@ -1,0 +1,26 @@
+<?php
+$storeId = Mage::app()->getStore()->getId();
+
+$products = Mage::getModel('lcb_productsections/section')
+    ->load('homepage_top5')
+    ->getProductCollection()
+?>
+
+<?php if ($products->getSize()): ?>
+    <ul class="top5-list d-flex" style="list-style:none;">
+        <?php foreach ($products as $p): ?>
+            <?php
+            $p = Mage::getModel('catalog/product')->setStoreId($storeId)->load($p->getId());
+            $imgUrl = (string)Mage::helper('catalog/image')->init($p, 'thumbnail')->resize(160);
+            ?>
+            <li class="top5-item">
+                <a class="top5-link" href="<?php echo $this->escapeUrl($p->getProductUrl()); ?>">
+                    <img class="top5-img" src="<?php echo $this->escapeUrl($imgUrl); ?>" alt="<?php echo $this->escapeHtml($p->getName()); ?>" />
+                    <span class="top5-name d-flex" style="padding:20px; justify-content:center;"><?php echo $this->escapeHtml($p->getName()); ?></span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+<?php else: ?>
+    <p>Brak produktów</p>
+<?php endif; ?>

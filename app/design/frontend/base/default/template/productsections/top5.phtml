@@ -1,0 +1,26 @@
+<?php
+$storeId = Mage::app()->getStore()->getId();
+
+$products = Mage::getModel('lcb_productsections/section')
+    ->load('homepage_top5')
+    ->getProductCollection()
+?>
+
+<h1>Top 5 najlepiej sprzedających się produktów</h1>
+<ul style="list-style:none; padding:0; margin:0;">
+<?php foreach ($products as $p): ?>
+    <?php
+    $p = Mage::getModel('catalog/product')->setStoreId($storeId)->load($p->getId());
+    $imgUrl = (string)Mage::helper('catalog/image')->init($p, 'thumbnail')->resize(200);
+    ?>
+    <li style="margin:0 0 14px 0;">
+        <a href="<?php echo $this->escapeUrl($p->getProductUrl()); ?>" style="text-decoration:none;">
+            <img src="<?php echo $this->escapeUrl($imgUrl); ?>"
+                 alt="<?php echo $this->escapeHtml($p->getName()); ?>"
+                 style="vertical-align:middle; margin-right:10px;" />
+            <span><?php echo $this->escapeHtml($p->getName()); ?></span>
+            <span style="margin-left:10px; font-size:24px; color:red;"><?php echo Mage::helper('core')->currency($p->getFinalPrice(), true, false); ?></span>
+        </a>
+    </li>
+<?php endforeach; ?>
+</ul>
