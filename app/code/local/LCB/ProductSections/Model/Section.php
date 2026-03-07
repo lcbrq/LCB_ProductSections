@@ -15,7 +15,11 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
         return parent::load($id, $field);
     }
 
-    public function getProductCollection(array $attributes = array('name','price','thumbnail'))
+    /**
+     * @param string|array $attributes
+     * @return Mage_Catalog_Model_Resource_product_Collection
+     */
+    public function getProductCollection($attributes = array('name','price','thumbnail'))
     {
         if (!$this->getId()) {
             return Mage::getResourceModel('catalog/product_collection')->addFieldToFilter('entity_id', -1);
@@ -40,7 +44,6 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve array of product id's for category
-     *
      * array($productId => $position)
      *
      * @return array

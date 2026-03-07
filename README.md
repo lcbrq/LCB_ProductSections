@@ -1,3 +1,3 @@
 # LCB_ProductSections
 
-Simple products section addon
+Simple addon that allows products sections management in your Magento 1 / OpenMage store
