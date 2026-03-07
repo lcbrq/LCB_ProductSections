@@ -4,6 +4,6 @@ class LCB_ProductSections_Model_Resource_Section_Collection extends Mage_Core_Mo
 {
     protected function _construct()
     {
-        $this->_init('lcb_productsections/section');
+        $this->_init('lcb_product_sections/section');
     }
 }

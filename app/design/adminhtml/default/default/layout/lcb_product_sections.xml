@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="1.0.0">
+
+    <lcb_product_sections_adminhtml_section_productstab>
+        <block type="core/text_list" name="root" output="toHtml">
+            <block type="lcb_product_sections/adminhtml_section_edit_tab_products" name="lcb_product_sections.tab.products"/>
+
+            <block type="adminhtml/widget_grid_serializer" name="section_products_grid_serializer">
+                <action method="initSerializerBlock">
+                    <grid_block_name>lcb_product_sections.tab.products</grid_block_name>
+                    <callback>getSelectedProducts</callback>
+                    <input_element_name>section_products</input_element_name>
+                    <reload_param_name>selected_products</reload_param_name>
+                </action>
+                <action method="addColumnInputName">
+                    <input_name>position</input_name>
+                </action>
+            </block>
+        </block>
+    </lcb_product_sections_adminhtml_section_productstab>
+
+    <lcb_product_sections_adminhtml_section_productsgrid>
+        <block type="core/text_list" name="root" output="toHtml">
+            <block type="lcb_product_sections/adminhtml_section_edit_tab_products" name="lcb_product_sections.tab.products"/>
+        </block>
+    </lcb_product_sections_adminhtml_section_productsgrid>
+
+</layout>

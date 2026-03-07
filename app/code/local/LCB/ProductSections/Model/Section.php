@@ -4,7 +4,7 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
 {
     protected function _construct()
     {
-        $this->_init('lcb_productsections/section');
+        $this->_init('lcb_product_sections/section');
     }
 
     public function load($id, $field = null)
@@ -36,5 +36,27 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
             ->order('lcb_psp.position ASC');
 
         return $collection;
+    }
+
+    /**
+     * Retrieve array of product id's for category
+     *
+     * array($productId => $position)
+     *
+     * @return array
+     */
+    public function getProductsPosition()
+    {
+        if (!$this->getId()) {
+            return [];
+        }
+
+        $array = $this->getData('products_position');
+        if (is_null($array)) {
+            $array = $this->getResource()->getProductsPosition($this);
+            $this->setData('products_position', $array);
+        }
+
+        return $array;
     }
 }

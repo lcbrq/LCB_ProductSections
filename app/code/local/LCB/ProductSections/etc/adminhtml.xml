@@ -3,11 +3,11 @@
    <menu>
       <cms>
          <children>
-            <lcb_productsections>
+            <lcb_product_sections>
                <title>Sekcje produktów</title>
                <sort_order>90</sort_order>
-               <action>lcb_productsections/adminhtml_section/index</action>
-            </lcb_productsections>
+               <action>lcb_product_sections/adminhtml_section/index</action>
+            </lcb_product_sections>
          </children>
       </cms>
    </menu>
@@ -17,9 +17,9 @@
             <children>
                <cms>
                   <children>
-                     <lcb_productsections>
+                     <lcb_product_sections>
                         <title>Sekcje produktów</title>
-                     </lcb_productsections>
+                     </lcb_product_sections>
                   </children>
                </cms>
             </children>

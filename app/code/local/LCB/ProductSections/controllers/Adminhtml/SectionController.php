@@ -5,7 +5,8 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
     public function indexAction()
     {
         $this->loadLayout();
-        $this->_setActiveMenu('cms/lcb_productsections');
+        $this->_setActiveMenu('cms/lcb_product_sections');
+        $this->_addContent($this->getLayout()->createBlock('lcb_product_sections/adminhtml_section'));
         $this->_title($this->__('CMS'))->_title($this->__('Sekcje produktów'));
         $this->renderLayout();
     }
@@ -18,11 +19,11 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
     public function editAction()
     {
         $id    = (int)$this->getRequest()->getParam('id');
-        $model = Mage::getModel('lcb_productsections/section');
+        $section = Mage::getModel('lcb_product_sections/section');
 
         if ($id) {
-            $model->load($id);
-            if (!$model->getId()) {
+            $section->load($id);
+            if (!$section->getId()) {
                 Mage::getSingleton('adminhtml/session')->addError($this->__('Sekcja nie istnieje.'));
                 return $this->_redirect('*/*/index');
             }
@@ -30,15 +31,23 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
 
         $formData = Mage::getSingleton('adminhtml/session')->getFormData(true);
         if (!empty($formData)) {
-            $model->addData($formData);
+            $section->addData($formData);
         }
 
-        Mage::register('current_section', $model);
+        Mage::register('current_section', $section);
 
         $this->loadLayout();
-        $this->_setActiveMenu('cms/lcb_productsections');
+
+        $this->_addContent(
+            $this->getLayout()->createBlock("lcb_product_sections/adminhtml_section_edit")
+        )
+                ->_addLeft(
+                    $this->getLayout()->createBlock("lcb_product_sections/adminhtml_section_edit_tabs")
+                );
+
+        $this->_setActiveMenu('cms/lcb_product_sections');
         $this->_title($this->__('CMS'))->_title($this->__('Sekcje produktów'));
-        $this->_title($model->getId() ? $model->getName() : $this->__('Nowa sekcja'));
+        $this->_title($section->getId() ? $section->getName() : $this->__('Nowa sekcja'));
 
         $this->renderLayout();
     }
@@ -50,33 +59,42 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
         }
 
         $id   = (int)$this->getRequest()->getParam('id', $this->getRequest()->getPost('id'));
-        $data = (array)$this->getRequest()->getPost();
+        $data = (array)$this->getRequest()->getParams();
 
-        $model = Mage::getModel('lcb_productsections/section');
+        $section = Mage::getModel('lcb_product_sections/section');
 
         if ($id) {
-            $model->load($id);
-            if (!$model->getId()) {
+            $section->load($id);
+            if (!$section->getId()) {
                 Mage::getSingleton('adminhtml/session')->addError($this->__('Sekcja nie istnieje.'));
                 return $this->_redirect('*/*/index');
             }
         }
 
         try {
-            $model->addData(array(
-                'name'       => trim((string)($data['name'] ?? '')),
-                'code'       => trim((string)($data['code'] ?? '')),
-                'is_active'  => (int)($data['is_active'] ?? 0),
-                'sort_order' => (isset($data['sort_order']) && $data['sort_order'] !== '') ? (int)$data['sort_order'] : null,
-            ));
+            $section->addData($data);
 
-            $model->save();
+            $hasProductsData = array_key_exists('section_products', $data);
+
+            if (!$section->getProductsReadonly() && $hasProductsData) {
+                $products = array();
+
+                if (is_string($data['section_products']) && $data['section_products'] !== '') {
+                    $products = Mage::helper('adminhtml/js')->decodeGridSerializedInput($data['section_products']);
+                } elseif (is_array($data['section_products'])) {
+                    $products = $data['section_products'];
+                }
+
+                $section->setPostedProducts($products);
+            }
+
+            $section->save();
 
             Mage::getSingleton('adminhtml/session')->addSuccess($this->__('Zapisano sekcję.'));
             Mage::getSingleton('adminhtml/session')->setFormData(false);
 
             if ($this->getRequest()->getParam('back')) {
-                return $this->_redirect('*/*/edit', array('id' => $model->getId()));
+                return $this->_redirect('*/*/edit', array('id' => $section->getId()));
             }
             return $this->_redirect('*/*/index');
         } catch (Exception $e) {
@@ -95,13 +113,13 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
         }
 
         try {
-            $model = Mage::getModel('lcb_productsections/section')->load($id);
-            if (!$model->getId()) {
+            $section = Mage::getModel('lcb_product_sections/section')->load($id);
+            if (!$section->getId()) {
                 Mage::getSingleton('adminhtml/session')->addError($this->__('Sekcja nie istnieje.'));
                 return $this->_redirect('*/*/index');
             }
 
-            $model->delete();
+            $section->delete();
             Mage::getSingleton('adminhtml/session')->addSuccess($this->__('Usunięto sekcję.'));
             return $this->_redirect('*/*/index');
         } catch (Exception $e) {
@@ -110,19 +128,30 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
         }
     }
 
-    public function productsGridAction()
+    public function productsTabAction()
     {
         $id = (int)$this->getRequest()->getParam('id');
-        $section = Mage::getModel('lcb_productsections/section')->load($id);
+        $section = Mage::getModel('lcb_product_sections/section')->load($id);
         if ($section->getId()) {
             Mage::register('current_section', $section);
         }
 
         $this->loadLayout();
-        $html = $this->getLayout()
-            ->createBlock('lcb_productsections/adminhtml_section_products_grid')
-            ->toHtml();
-        $this->getResponse()->setBody($html);
+        $this->getLayout()->getBlock('lcb_product_sections.tab.products')->setProductsRelated($this->getRequest()->getPost('products_active', null));
+        $this->renderLayout();
+    }
+
+    public function productsGridAction()
+    {
+        $id = (int)$this->getRequest()->getParam('id');
+        $section = Mage::getModel('lcb_product_sections/section')->load($id);
+        if ($section->getId()) {
+            Mage::register('current_section', $section);
+        }
+
+        $this->loadLayout();
+        $this->getLayout()->getBlock('lcb_product_sections.tab.products')->setProductsRelated($this->getRequest()->getPost('products_active', null));
+        $this->renderLayout();
     }
 
     public function productsMassAction()
@@ -141,7 +170,7 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
             return $this->_redirect('*/*/addProducts', array('id' => $sectionId));
         }
 
-        $section = Mage::getModel('lcb_productsections/section')->load($sectionId);
+        $section = Mage::getModel('lcb_product_sections/section')->load($sectionId);
 
         if (!$section->getId()) {
             Mage::getSingleton('adminhtml/session')->addError($this->__('Sekcja nie istnieje.'));
@@ -149,7 +178,7 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
         }
 
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
-        $table = Mage::getSingleton('core/resource')->getTableName('lcb_productsections/section_product');
+        $table = Mage::getSingleton('core/resource')->getTableName('lcb_product_sections/section_product');
 
         try {
             if ($action === 'add') {
@@ -197,7 +226,7 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
         }
 
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
-        $table = Mage::getSingleton('core/resource')->getTableName('lcb_productsections/section_product');
+        $table = Mage::getSingleton('core/resource')->getTableName('lcb_product_sections/section_product');
 
         try {
             $write->delete($table, array(
@@ -212,28 +241,9 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
 
         return $this->_redirect('*/*/assignedProducts', array('id' => $sectionId));
     }
-    public function addProductsAction()
-    {
-        $sectionId = (int)$this->getRequest()->getParam('id');
-        $section   = Mage::getModel('lcb_productsections/section')->load($sectionId);
-        Mage::register('current_section', $section);
-
-        $this->loadLayout();
-        $this->renderLayout();
-    }
-
-    public function assignedProductsAction()
-    {
-        $sectionId = (int)$this->getRequest()->getParam('id');
-        $section   = Mage::getModel('lcb_productsections/section')->load($sectionId);
-        Mage::register('current_section', $section);
-
-        $this->loadLayout();
-        $this->renderLayout();
-    }
 
     protected function _isAllowed()
     {
-        return Mage::getSingleton('admin/session')->isAllowed('cms/lcb_productsections');
+        return Mage::getSingleton('admin/session')->isAllowed('cms/lcb_product_sections');
     }
 }
