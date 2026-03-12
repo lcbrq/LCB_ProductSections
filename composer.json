@@ -2,7 +2,7 @@
     "name": "lcbrq/openmage-product-sections",
     "license": ["MIT"],
     "type": "magento-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Simple addon that allows products sections management in your Magento 1 / OpenMage store",
     "keywords": ["magento", "openmage", "mahocommerce"],
     "authors": [

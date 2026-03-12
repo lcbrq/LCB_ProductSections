@@ -12,7 +12,23 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
         if ($field === null && !is_numeric($id)) {
             $field = 'code';
         }
+
         return parent::load($id, $field);
+    }
+
+    public function loadActive($id, $field = null)
+    {
+        if ($field === null && !is_numeric($id)) {
+            $field = 'code';
+        }
+
+        $section = $this->load($id, $field);
+
+        if (!$section->getIsActive()) {
+            return new Varien_Object();
+        }
+
+        return $section;
     }
 
     /**
