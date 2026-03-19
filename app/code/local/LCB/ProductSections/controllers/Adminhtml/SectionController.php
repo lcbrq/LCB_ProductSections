@@ -85,7 +85,12 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
                     $products = $data['section_products'];
                 }
 
-                $section->setPostedProducts($products);
+                $positions = [];
+                foreach ($products as $id => $data) {
+                    $positions[$id] = $data['position'];
+                }
+
+                $section->setPostedProducts($positions);
             }
 
             $section->save();

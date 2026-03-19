@@ -33,9 +33,10 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
 
     /**
      * @param string|array $attributes
+     * @param int $limit
      * @return Mage_Catalog_Model_Resource_product_Collection
      */
-    public function getProductCollection($attributes = array('name','price','thumbnail'))
+    public function getProductCollection($attributes = array('name','price','thumbnail'), $limit = 0)
     {
         if (!$this->getId()) {
             return Mage::getResourceModel('catalog/product_collection')->addFieldToFilter('entity_id', -1);
@@ -53,7 +54,11 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
                 'lcb_psp.product_id = e.entity_id AND lcb_psp.section_id = ' . (int)$this->getId(),
                 array('position' => 'position')
             )
-            ->order('lcb_psp.position ASC');
+        ->order('lcb_psp.position ASC');
+
+        if ($limit) {
+            $collection->getSelect()->limit($limit);
+        }
 
         return $collection;
     }

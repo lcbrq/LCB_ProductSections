@@ -5,8 +5,10 @@ class LCB_ProductSections_Block_Adminhtml_Section_Edit_Tab_Products extends Mage
     public function __construct()
     {
         parent::__construct();
+        $this->setSaveParametersInSession(false);
         $this->setId('lcb_products_sections_products');
-        $this->setDefaultSort('entity_id');
+        $this->setDefaultSort('position');
+        $this->setDefaultDir('ASC');
         $this->setUseAjax(true);
     }
 
@@ -60,14 +62,8 @@ class LCB_ProductSections_Block_Adminhtml_Section_Edit_Tab_Products extends Mage
 
         $this->setCollection($collection);
 
-        if ($this->getSection()->getProductsReadonly()) {
-            $productIds = $this->_getSelectedProducts();
-            if (empty($productIds)) {
-                $productIds = array(0);
-            }
-
-            $this->getCollection()->addFieldToFilter('entity_id', array('in' => $productIds));
-        }
+        $productIds = $this->_getSelectedProducts();
+        $this->getCollection()->addFieldToFilter('entity_id', array('in' => $productIds ?? []));
 
         return parent::_prepareCollection();
     }
