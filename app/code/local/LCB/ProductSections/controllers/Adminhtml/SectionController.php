@@ -2,6 +2,11 @@
 
 class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Controller_Action
 {
+    /**
+     * @var string
+     */
+    public const ADMIN_RESOURCE = 'cms/lcb_product_sections';
+
     public function indexAction()
     {
         $this->loadLayout();
@@ -245,10 +250,5 @@ class LCB_ProductSections_Adminhtml_SectionController extends Mage_Adminhtml_Con
         }
 
         return $this->_redirect('*/*/assignedProducts', array('id' => $sectionId));
-    }
-
-    protected function _isAllowed()
-    {
-        return Mage::getSingleton('admin/session')->isAllowed('cms/lcb_product_sections');
     }
 }
