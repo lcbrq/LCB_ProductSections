@@ -1,7 +1,5 @@
 <?php
-$storeId = Mage::app()->getStore()->getId();
-
-$products = Mage::getModel('lcb_productsections/section')
+$products = Mage::getModel('lcb_product_sections/section')
     ->load('homepage_top5')
     ->getProductCollection()
 ?>
@@ -10,7 +8,6 @@ $products = Mage::getModel('lcb_productsections/section')
     <ul class="top5-list d-flex" style="list-style:none;">
         <?php foreach ($products as $p): ?>
             <?php
-            $p = Mage::getModel('catalog/product')->setStoreId($storeId)->load($p->getId());
             $imgUrl = (string)Mage::helper('catalog/image')->init($p, 'thumbnail')->resize(160);
             ?>
             <li class="top5-item">

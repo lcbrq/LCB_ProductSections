@@ -36,7 +36,7 @@ class LCB_ProductSections_Model_Section extends Mage_Core_Model_Abstract
      * @param int $limit
      * @return Mage_Catalog_Model_Resource_product_Collection
      */
-    public function getProductCollection($attributes = array('name','price','thumbnail'), $limit = 0)
+    public function getProductCollection($attributes = array('name','price','thumbnail', 'url_key'), $limit = 0)
     {
         if (!$this->getId()) {
             return Mage::getResourceModel('catalog/product_collection')->addFieldToFilter('entity_id', -1);

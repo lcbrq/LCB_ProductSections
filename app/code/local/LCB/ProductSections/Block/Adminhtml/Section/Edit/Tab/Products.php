@@ -62,9 +62,6 @@ class LCB_ProductSections_Block_Adminhtml_Section_Edit_Tab_Products extends Mage
 
         $this->setCollection($collection);
 
-        $productIds = $this->_getSelectedProducts();
-        $this->getCollection()->addFieldToFilter('entity_id', array('in' => $productIds ?? []));
-
         return parent::_prepareCollection();
     }
 
